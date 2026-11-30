@@ -12,6 +12,7 @@
   import { getWindowsForItem, windowsState } from "../state/windows.svelte.ts";
   import { dockShouldBeHidden, setDockIsDraggingItem } from "../state/hidden.svelte.ts";
   import { getSeelenWegMenu } from "../dockMenu.ts";
+  import { magnifyDock } from "../magnify.ts";
   import { createDragDropManager } from "libs/ui/dnd.ts";
   import type { SwItem } from "../types.ts";
   import DockItemsGroup from "./DockItemsGroup.svelte";
@@ -96,6 +97,7 @@
   class:vertical={!isHorizontal}
   class:hidden={dockShouldBeHidden.value}
   oncontextmenu={onContextMenu}
+  {@attach magnifyDock}
 >
   <BackgroundByLayers />
   <div class="weg-items-container">

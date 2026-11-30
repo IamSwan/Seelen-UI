@@ -213,6 +213,10 @@ pub struct SeelenWegSettings {
     pub padding: u32,
     /// space between items in px
     pub space_between_items: u32,
+    /// Magnify the items under the mouse like the macOS Dock (ignored on touch devices)
+    pub magnification: bool,
+    /// Scale of the item under the mouse when `magnification` is enabled (1.0 to 2.0)
+    pub magnification_scale: f32,
     /// delay to show the toolbar on Mouse Hover in milliseconds
     pub delay_to_show: u32,
     /// delay to hide the toolbar on Mouse Leave in milliseconds
@@ -242,6 +246,8 @@ impl Default for SeelenWegSettings {
             margin: 8,
             padding: 8,
             space_between_items: 8,
+            magnification: false,
+            magnification_scale: 1.6,
             delay_to_show: 100,
             delay_to_hide: 800,
             reveal_on_attention: WegAttentionReveal::UntilActivated,
@@ -848,6 +854,19 @@ mod tests {
             settings.temporal_items_visibility,
             WegTemporalItemsVisibility::OnWorkspace
         );
+    }
+
+    #[test]
+    fn weg_settings_without_magnification_keep_it_off() {
+        let settings: SeelenWegSettings = serde_json::from_str(r#"{ "size": 48 }"#).unwrap();
+        assert!(!settings.magnification);
+        assert_eq!(settings.magnification_scale, 1.6);
+
+        let settings: SeelenWegSettings =
+            serde_json::from_str(r#"{ "magnification": true, "magnification_scale": 1.3 }"#)
+                .unwrap();
+        assert!(settings.magnification);
+        assert_eq!(settings.magnification_scale, 1.3);
     }
 
     #[test]

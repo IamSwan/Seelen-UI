@@ -211,6 +211,25 @@ export const SeelenWegSettings = () => {
             />
           </SettingsOption>
           <SettingsOption>
+            <div>{t("weg.items.magnification.label")}</div>
+            <Switch
+              checked={settings.magnification}
+              disabled={isTouchPrimary}
+              onChange={(value) => patchWegConfig({ magnification: value })}
+            />
+          </SettingsOption>
+          <SettingsOption>
+            <div>{t("weg.items.magnification.scale")}</div>
+            <InputNumber
+              value={settings.magnificationScale}
+              onChange={(value) => patchWegConfig({ magnificationScale: value || 1 })}
+              min={1}
+              max={2}
+              step={0.1}
+              disabled={!settings.magnification || isTouchPrimary}
+            />
+          </SettingsOption>
+          <SettingsOption>
             <div>{t("weg.items.show_window_title")}</div>
             <Switch
               checked={settings.showWindowTitle}

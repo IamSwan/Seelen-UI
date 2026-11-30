@@ -401,6 +401,9 @@ weg:
   items:
     gap: Space Between Items
     label: Items
+    magnification:
+      label: Magnify items under the mouse
+      scale: Magnification Scale
     middle_click_action:
       close_app: Close App
       label: Middle Click Action

@@ -189,3 +189,98 @@ body {
     pointer-events: none;
   }
 }
+
+/**
+ * Magnification (opt-in). `data-magnifying` is only set by the magnify attachment while the mouse is over the dock.
+ * Items only get transforms, so their layout position (and hit testing) never changes. The variables are written
+ * per item by the attachment: --weg-magnify-scale, --weg-magnify-shift (px along the dock axis) and, on the
+ * taskbar, --weg-magnify-spread (px the bar grows on each end) and --weg-magnify-reach (px the items can rise).
+ */
+.taskbar[data-magnifying] {
+  /* the grown items must be visible; the attachment never enables this on a dock that needs scrolling */
+  .weg-items-container {
+    overflow: visible;
+  }
+
+  .weg-item-drag-container {
+    transform: translate(var(--weg-magnify-shift, 0px), 0) scale(var(--weg-magnify-scale, 1));
+  }
+
+  /* transparent hitbox over the raised items, so the layered hitbox doesn't go click-through between them */
+  &::before {
+    content: "";
+    position: absolute;
+    pointer-events: auto;
+  }
+
+  &.horizontal {
+    .weg-items-container {
+      padding-inline: calc(var(--config-padding) + var(--weg-magnify-spread, 0px));
+    }
+  }
+
+  &.vertical {
+    .weg-items-container {
+      padding-block: calc(var(--config-padding) + var(--weg-magnify-spread, 0px));
+    }
+
+    .weg-item-drag-container {
+      transform: translate(0, var(--weg-magnify-shift, 0px)) scale(var(--weg-magnify-scale, 1));
+    }
+  }
+
+  &.bottom {
+    .weg-item-drag-container {
+      transform-origin: 50% 100%;
+    }
+
+    &::before {
+      inset: auto 0 100% 0;
+      height: var(--weg-magnify-reach);
+    }
+  }
+
+  &.top {
+    .weg-item-drag-container {
+      transform-origin: 50% 0;
+    }
+
+    &::before {
+      inset: 100% 0 auto 0;
+      height: var(--weg-magnify-reach);
+    }
+  }
+
+  &.left {
+    .weg-item-drag-container {
+      transform-origin: 0 50%;
+    }
+
+    &::before {
+      inset: 0 auto 0 100%;
+      width: var(--weg-magnify-reach);
+    }
+  }
+
+  &.right {
+    .weg-item-drag-container {
+      transform-origin: 100% 50%;
+    }
+
+    &::before {
+      inset: 0 100% 0 auto;
+      width: var(--weg-magnify-reach);
+    }
+  }
+}
+
+/* only while entering/leaving, while tracking the mouse the items follow it immediately */
+.taskbar[data-magnify-easing] {
+  .weg-item-drag-container {
+    transition: transform 150ms ease-out;
+  }
+
+  .weg-items-container {
+    transition: padding 150ms ease-out;
+  }
+}

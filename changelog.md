@@ -15,6 +15,8 @@
   monitor.
 - dock: new "Windows that hide the dock" option for Auto Hide on overlap: any window (default), any window even when the
   desktop or the Start menu has focus, or only the focused window.
+- dock: optional magnification of the items under the mouse, like the macOS Dock (Items > "Magnify items under the
+  mouse", with a configurable scale). Disabled while reordering items and on touch devices.
 - task switcher: option to show only the apps of the active workspace.
 - window manager: the tiling layout is kept across app restarts within the same user session.
 - wallpaper manager: the native Windows wallpaper mirrors the wallpaper shown on the primary monitor (the image itself,

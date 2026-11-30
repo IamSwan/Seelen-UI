@@ -164,6 +164,14 @@ class SettingsState {
   get widgetRect() {
     return widgetRect;
   }
+
+  get magnification(): boolean {
+    return settings.magnification;
+  }
+
+  get magnificationScale(): number {
+    return settings.magnificationScale;
+  }
 }
 
 export const settingsState = new SettingsState();
