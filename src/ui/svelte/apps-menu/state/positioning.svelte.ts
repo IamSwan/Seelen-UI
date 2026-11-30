@@ -1,4 +1,4 @@
-import { Widget } from "@seelen-ui/lib";
+import { invoke, SeelenCommand, Widget } from "@seelen-ui/lib";
 import type { PhysicalMonitor } from "@seelen-ui/lib/types";
 import { globalState } from "./mod.svelte";
 import { StartDisplayMode } from "../constants";
@@ -68,11 +68,21 @@ $effect.root(() => {
 });
 
 export async function onTriggered(cursorPosition?: { x: number; y: number } | null) {
-  desiredPosition = cursorPosition ?? null;
+  // The Win key shortcut triggers without a position: open on the monitor under the mouse instead of the primary one.
+  desiredPosition = cursorPosition ?? (await getMousePosition());
 
   globalState.view = globalState.defaultView;
   globalState.version++; // trigger reactive updates
 
   await Widget.self.show();
   await Widget.self.focus();
+}
+
+async function getMousePosition(): Promise<{ x: number; y: number } | null> {
+  try {
+    const [x, y] = await invoke(SeelenCommand.GetMousePosition);
+    return { x, y };
+  } catch {
+    return null;
+  }
 }
