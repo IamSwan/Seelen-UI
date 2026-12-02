@@ -1,14 +1,20 @@
-import { FancyToolbarSide } from "@seelen-ui/lib/types";
+import { FancyToolbarSide, type PhysicalMonitor } from "@seelen-ui/lib/types";
 import { currentMonitorId, monitors, mousePos, virtualDesktop } from "./getters.svelte.ts";
 
 export { virtualDesktop };
 
+// The monitor list can briefly miss this monitor (display reconfiguration at logon or wake up). Throwing then would
+// kill every effect reading it (like the auto hide) for the rest of the session, so the last known one is kept.
+let lastKnownMonitor: PhysicalMonitor | null = null;
 const _currentMonitor = $derived.by(() => {
   const monitor = monitors.value.find((m) => m.id === currentMonitorId);
-  if (!monitor) {
+  if (monitor) {
+    lastKnownMonitor = monitor;
+  }
+  if (!lastKnownMonitor) {
     throw new Error("Current monitor not found");
   }
-  return monitor;
+  return lastKnownMonitor;
 });
 
 const THRESHOLD = 2;
