@@ -1,0 +1,15 @@
+id: "@iamswan/smooth-dock"
+metadata:
+  displayName: Smooth Dock
+  description: Smoother, macOS-like slide when the dock shows and hides.
+  tags:
+    - weg
+styles:
+  "@seelen/weg": |
+    /* Default is 0.2s ease-in-out. A longer ease-out curve feels closer to the macOS Dock. */
+    /* !important + id selector beats performance mode's `html[data-performance-mode="Extreme"] *`
+       rule, so the slide stays animated over fullscreen apps. Only this one transition is kept. */
+    html body #root {
+      transition: transform 350ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+      will-change: transform;
+    }
