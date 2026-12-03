@@ -43,6 +43,8 @@
 - media popup: mixer only controlling one of the audio sessions of apps playing from several processes (e.g. Discord).
 - toolbar, dock and other always-on-top widgets going behind other windows after opening WinUI 3 apps (e.g. WhatsApp),
   caused by a Windows App SDK bug, they are now put back on top automatically (#2020).
+- borderless fullscreen games (e.g. Rocket League) being placed below the toolbar, with their bottom off screen and the
+  toolbar not hiding: these windows are now moved to the monitor origin.
 
 ### refactors
 

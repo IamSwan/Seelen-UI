@@ -93,7 +93,7 @@ impl SeelenUI {
 
         WIDGET_MANAGER.reconcile()?;
         platform::start()?;
-        crate::widgets::webview::start_z_order_guard();
+        crate::widgets::webview::start_window_guards();
 
         std::thread::spawn(init_clipboard_manager);
 

@@ -133,9 +133,11 @@ impl WidgetWebview {
 }
 
 /// Starts the OS workarounds that keep the widgets z-order healthy (e.g. always-on-top widgets
-/// losing their topmost effect because of third-party apps).
-pub fn start_z_order_guard() {
+/// losing their topmost effect because of third-party apps) and that undo the side effects our
+/// app bars have on other apps (e.g. borderless fullscreen games placed below the toolbar).
+pub fn start_window_guards() {
     imp::start_topmost_guard();
+    imp::start_borderless_fullscreen_guard();
 }
 
 /// Native window of a webview, to use the generic window operations on it.
