@@ -2,6 +2,18 @@
 
 ## [2.8.13-dev]
 
+### features
+
+- dock: new "Windows that hide the dock" option for Auto Hide on overlap: any window (default), any window even when the
+  desktop or the Start menu has focus, or only the focused window.
+- dock: optional magnification of the items under the mouse, like the macOS Dock (Items > "Magnify items under the
+  mouse", with a configurable scale). Disabled while reordering items and on touch devices.
+
+### fix
+
+- borderless fullscreen games (e.g. Rocket League) being placed below the toolbar, with their bottom off screen and the
+  toolbar not hiding: these windows are now moved to the monitor origin.
+
 ## [2.8.12]
 
 ### breaking changes
@@ -15,10 +27,6 @@
 
 - dock: new "On Workspace" unpinned items visibility, showing only the windows of the active workspace of the dock's
   monitor.
-- dock: new "Windows that hide the dock" option for Auto Hide on overlap: any window (default), any window even when the
-  desktop or the Start menu has focus, or only the focused window.
-- dock: optional magnification of the items under the mouse, like the macOS Dock (Items > "Magnify items under the
-  mouse", with a configurable scale). Disabled while reordering items and on touch devices.
 - task switcher: option to show only the apps of the active workspace.
 - window manager: the tiling layout is kept across app restarts within the same user session.
 - wallpaper manager: the native Windows wallpaper mirrors the wallpaper shown on the primary monitor (the image itself,
@@ -45,8 +53,6 @@
 - media popup: mixer only controlling one of the audio sessions of apps playing from several processes (e.g. Discord).
 - toolbar, dock and other always-on-top widgets going behind other windows after opening WinUI 3 apps (e.g. WhatsApp),
   caused by a Windows App SDK bug, they are now put back on top automatically (#2020).
-- borderless fullscreen games (e.g. Rocket League) being placed below the toolbar, with their bottom off screen and the
-  toolbar not hiding: these windows are now moved to the monitor origin.
 
 ### refactors
 
